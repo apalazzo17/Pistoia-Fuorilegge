@@ -1,0 +1,438 @@
+{
+"f": {
+"Maremma bona, le mi’ gambe!": [
+0.0,
+1.565
+],
+"Ma che fai?!": [
+1.915,
+0.736
+],
+"Ahia! M’hai steso!": [
+3.001,
+1.351
+],
+"Ma la patente dove l’hai presa?!": [
+4.702,
+1.388
+],
+"Accidenti a te, che botta!": [
+6.44,
+1.47
+],
+"Oh bischero, guarda la strada!": [
+8.26,
+1.695
+],
+"Ohi ohi, l’anca!": [
+10.306,
+1.085
+],
+"Mamma mia, che male!": [
+11.74,
+1.145
+],
+"Torna qui, furbone!": [
+13.235,
+1.123
+],
+"E ora chi lo dice alla mi’ moglie?!": [
+14.708,
+1.498
+],
+"Ma guarda te che roba!": [
+16.556,
+1.097
+],
+"La mi’ macchina! Al ladro!": [
+18.004,
+1.525
+],
+"Oh! Quella l’è mia!": [
+19.879,
+1.099
+],
+"Maremma bona, m’ha fregato la macchina!": [
+21.328,
+1.946
+],
+"Scendi subito, furfante!": [
+23.624,
+1.479
+],
+"Ho ancora le rate da pagare!": [
+25.453,
+1.389
+],
+"Che ti si buchino le gomme!": [
+27.193,
+1.276
+],
+"Fermo! C’era la spesa dentro!": [
+28.819,
+1.777
+],
+"Aspetta! C’è la nonna dietro!": [
+30.946,
+1.624
+],
+"Oh bischero, vai piano!": [
+32.919,
+1.34
+],
+"Ma sei grullo?!": [
+34.609,
+0.735
+],
+"Mamma mia, che spavento!": [
+35.694,
+1.428
+],
+"Rallenta, giù!": [
+37.472,
+0.78
+],
+"Ma che tiri?!": [
+38.602,
+0.744
+],
+"Ahia, in un occhio!": [
+39.696,
+1.218
+],
+"Coi confetti?! Ma sei grullo?!": [
+41.264,
+1.704
+],
+"Ora te le do io!": [
+43.318,
+0.91
+],
+"Vieni qui, se hai coraggio!": [
+44.579,
+1.39
+],
+"Ah sì? Allora fatti sotto!": [
+46.319,
+1.709
+],
+"Tu l’hai voluto te, bischero!": [
+48.378,
+1.427
+],
+"Ma con chi credi di parlare?!": [
+50.155,
+1.31
+],
+"Basta, basta! Mi arrendo!": [
+51.815,
+1.715
+],
+"Ohi ohi, hai vinto te!": [
+53.879,
+1.347
+],
+"Via, via, un’altra volta!": [
+55.577,
+1.75
+],
+"Aiuto! Mi vogliono picchiare!": [
+57.677,
+1.704
+],
+"Ma sei matto?!": [
+59.731,
+0.732
+],
+"Lasciami stare!": [
+60.813,
+0.865
+],
+"Buongiorno! Dimmi pure.": [
+62.029,
+1.551
+],
+"Salve! Che ti serve?": [
+63.93,
+1.345
+],
+"Oh, ben arrivato!": [
+65.625,
+1.139
+],
+"Buongiorno! Prego, accomodati.": [
+67.113,
+1.806
+],
+"Calma, calma! Metti giù quell’affare!": [
+69.27,
+2.194
+],
+"O mamma! Prendi tutto, ma stai tranquillo!": [
+71.813,
+2.308
+],
+"Oh, un si scherza mica con quella!": [
+74.472,
+1.796
+],
+"Va bene, va bene! Ecco i soldi!": [
+76.618,
+1.999
+],
+"Fermo lì! Documenti, per favore.": [
+78.967,
+1.877
+],
+"Ehi, te! Fermati subito!": [
+81.194,
+1.689
+],
+"Mani in vista e nessuno si fa male.": [
+83.233,
+1.804
+],
+"Non fare il furbo, vieni con noi.": [
+85.387,
+1.583
+],
+"Lo dico al titolare!": [
+87.32,
+1.087
+],
+"Ti faccio la lettera di richiamo!": [
+88.757,
+1.56
+],
+"Ajò, lo dico al titolare!": [
+90.667,
+1.614
+],
+"Eja, la lettera di richiamo ti faccio!": [
+92.631,
+2.774
+],
+"Oh, la macchina! Al titolare lo dico!": [
+95.755,
+2.483
+]
+},
+"m": {
+"Maremma bona, le mi’ gambe!": [
+0.0,
+1.334
+],
+"Ma che fai?!": [
+1.684,
+0.847
+],
+"Ahia! M’hai steso!": [
+2.881,
+1.655
+],
+"Ma la patente dove l’hai presa?!": [
+4.887,
+1.519
+],
+"Accidenti a te, che botta!": [
+6.756,
+1.647
+],
+"Oh bischero, guarda la strada!": [
+8.753,
+1.721
+],
+"Ohi ohi, l’anca!": [
+10.824,
+1.488
+],
+"Mamma mia, che male!": [
+12.662,
+1.137
+],
+"Torna qui, furbone!": [
+14.149,
+1.637
+],
+"E ora chi lo dice alla mi’ moglie?!": [
+16.136,
+1.741
+],
+"Ma guarda te che roba!": [
+18.226,
+1.052
+],
+"La mi’ macchina! Al ladro!": [
+19.628,
+1.54
+],
+"Oh! Quella l’è mia!": [
+21.518,
+1.482
+],
+"Maremma bona, m’ha fregato la macchina!": [
+23.35,
+1.908
+],
+"Scendi subito, furfante!": [
+25.608,
+1.604
+],
+"Ho ancora le rate da pagare!": [
+27.562,
+1.482
+],
+"Che ti si buchino le gomme!": [
+29.394,
+1.245
+],
+"Fermo! C’era la spesa dentro!": [
+30.989,
+1.908
+],
+"Aspetta! C’è la nonna dietro!": [
+33.246,
+1.745
+],
+"Oh bischero, vai piano!": [
+35.341,
+1.182
+],
+"Ma sei grullo?!": [
+36.873,
+0.887
+],
+"Mamma mia, che spavento!": [
+38.11,
+1.411
+],
+"Rallenta, giù!": [
+39.871,
+0.623
+],
+"Ma che tiri?!": [
+40.845,
+0.822
+],
+"Ahia, in un occhio!": [
+42.017,
+1.118
+],
+"Coi confetti?! Ma sei grullo?!": [
+43.485,
+1.785
+],
+"Ora te le do io!": [
+45.62,
+0.983
+],
+"Vieni qui, se hai coraggio!": [
+46.953,
+1.386
+],
+"Ah sì? Allora fatti sotto!": [
+48.689,
+1.879
+],
+"Tu l’hai voluto te, bischero!": [
+50.918,
+1.264
+],
+"Ma con chi credi di parlare?!": [
+52.532,
+1.246
+],
+"Basta, basta! Mi arrendo!": [
+54.128,
+1.469
+],
+"Ohi ohi, hai vinto te!": [
+55.947,
+2.031
+],
+"Via, via, un’altra volta!": [
+58.328,
+1.608
+],
+"Aiuto! Mi vogliono picchiare!": [
+60.286,
+2.016
+],
+"Ma sei matto?!": [
+62.652,
+0.767
+],
+"Lasciami stare!": [
+63.769,
+0.826
+],
+"Buongiorno! Dimmi pure.": [
+64.946,
+1.866
+],
+"Salve! Che ti serve?": [
+67.162,
+1.543
+],
+"Oh, ben arrivato!": [
+69.055,
+1.072
+],
+"Buongiorno! Prego, accomodati.": [
+70.477,
+1.941
+],
+"Calma, calma! Metti giù quell’affare!": [
+72.768,
+2.596
+],
+"O mamma! Prendi tutto, ma stai tranquillo!": [
+75.714,
+2.62
+],
+"Oh, un si scherza mica con quella!": [
+78.684,
+1.758
+],
+"Va bene, va bene! Ecco i soldi!": [
+80.792,
+1.925
+],
+"Fermo lì! Documenti, per favore.": [
+83.067,
+2.225
+],
+"Ehi, te! Fermati subito!": [
+85.641,
+1.747
+],
+"Mani in vista e nessuno si fa male.": [
+87.738,
+2.042
+],
+"Non fare il furbo, vieni con noi.": [
+90.13,
+1.622
+],
+"Lo dico al titolare!": [
+92.102,
+1.79
+],
+"Ti faccio la lettera di richiamo!": [
+94.242,
+1.513
+],
+"Ajò, lo dico al titolare!": [
+96.105,
+2.006
+],
+"Eja, la lettera di richiamo ti faccio!": [
+98.461,
+2.364
+],
+"Oh, la macchina! Al titolare lo dico!": [
+101.175,
+2.911
+]
+}
+}

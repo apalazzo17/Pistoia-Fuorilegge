@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Pistoia Fuorilegge</title>
+<link rel="icon" type="image/png" href="img/icona-64.png">
+<link rel="apple-touch-icon" href="img/icona-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Gioco 3D a mondo aperto nelle vie vere di Pistoia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1512"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Fuorilegge">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:"Bowlby One";src:url(font/bowlby.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:500;src:url(font/barlow-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;src:url(font/barlow-700.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--m:#f6f1e4;--v:#17483a;--t:#d9532c;--ink:#14231d;--str:repeating-linear-gradient(90deg,var(--v) 0 14px,var(--m) 14px 28px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#e9a06a;color:var(--ink);font:500 16px/1.4 "Barlow Semi Condensed",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+[hidden]{display:none!important}
+canvas{display:block}#c{position:fixed;inset:0;width:100%;height:100%}
+h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;margin:0;line-height:1.02}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="Vista 3D di Pistoia"></canvas>
+
+<style>
+#start{position:fixed;inset:0;z-index:20;overflow:hidden;background:#0b1512;color:var(--m);transition:opacity .9s}
+#foto{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;will-change:transform;pointer-events:none}
+#ombra{position:absolute;inset:0;background:linear-gradient(#0b151200 42%,#0b1512d0 76%,#0b1512 100%)}
+.fascia{position:absolute;left:0;right:0;height:11%;background:#050a08;transition:transform .5s cubic-bezier(.2,.9,.2,1)}#fa{top:0}#fb{bottom:0}
+#start:not(.film) #fa,#start.titolo #fa{transform:translateY(-101%)}#start:not(.film) #fb,#start.titolo #fb{transform:translateY(101%)}
+#start .in{position:absolute;left:0;right:0;bottom:16px;padding:0 max(20px,5vw) calc(22px + env(safe-area-inset-bottom,0px));transition:opacity .25s}
+#start.film:not(.titolo) .in{opacity:0;pointer-events:none}
+#start h1{font-size:clamp(46px,13.5vw,104px);text-shadow:0 4px 0 #0d2b22,0 0 30px #000a}
+#start.titolo h1{animation:colpo .5s cubic-bezier(.2,1.4,.4,1)}@keyframes colpo{from{transform:scale(2.4) rotate(-5deg);opacity:0}}
+#start p{margin:10px 0 16px;font-size:18px;max-width:32em}
+#start small{display:block;margin-top:12px;font-size:13px;opacity:.85}#start small a{color:inherit}
+#start .stripe{position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--str)}
+#start .bt{display:flex;gap:10px;flex-wrap:wrap}
+.big{background:var(--t);color:#fff;font-weight:700;font-size:20px;min-height:54px;padding:0 28px;border-radius:6px}.big.due{background:#f6f1e4;color:var(--ink)}
+.big:disabled{background:#4b5d54;color:#e6eae4}
+#dida{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 max(22px,6vw) calc(13.5% + env(safe-area-inset-bottom,0px));text-shadow:0 2px 6px #000}
+#dida div{max-width:560px;animation:did .32s cubic-bezier(.2,.9,.3,1)}@keyframes did{from{opacity:0;transform:translateX(-26px)}}
+#dida h2{font-size:clamp(28px,8vw,44px);text-shadow:0 3px 0 #0d2b22,0 0 24px #000}#start #dida p{font-size:20px;line-height:1.3;margin:8px 0 0;font-weight:500}#dida em{font-style:normal;font-weight:700;color:#ffd23c;font-size:16px;display:block;margin-bottom:4px}#dida .ve{color:#6fd39a}
+#start.film:not(.titolo) #ombra{opacity:1;background:linear-gradient(#0b151200 40%,#0b1512c0 72%,#0b1512f0 100%)}
+@media(max-height:480px){#start h1{font-size:clamp(28px,6.4vw,52px)}#start p{margin:6px 0 10px;font-size:16px}#start small{font-size:11px;margin-top:8px}#dida h2{font-size:26px}#start #dida p{font-size:17px;margin-top:4px}}
+#lampo{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#start.titolo #lampo{animation:la .45s}@keyframes la{from{opacity:.95}}
+</style>
+<section id="start"><img id="foto" src="img/intro.jpg" alt="Un cane con gli occhiali da sole e la sigaretta al volante di una cabrio sul lungomare"><div id="ombra"></div><div class="fascia" id="fa"></div><div class="fascia" id="fb"></div><div id="lampo"></div>
+<div class="in"><h1>Pistoia Fuorilegge</h1><p>Pistoia vera, via per via. Prendi una macchina, entra nei negozi, semina la polizia.</p>
+<div class="bt"><button class="big" id="avvia">Inizia</button><button class="big" id="play" hidden disabled>Carico la città…</button></div>
+<small>Mappa: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Altezze degli edifici, tetti e verde: Regione Toscana, Edificato multiscala e Ortofoto 2024-2025, CC BY 4.0, elaborati. Facciate ricostruite. Auto: da “Car Concept” © Darmstadt Graphics Group, CC BY 4.0, modificata. Persone: Rocketbox © Microsoft, MIT. Materiali e cieli fotografati: Poly Haven, CC0. <b>Versione 27.</b></small></div><div class="stripe"></div><div id="dida" aria-live="polite" hidden></div></section>
+<audio id="canzone" src="canzone.mp3" loop preload="auto"></audio>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}#hud button{pointer-events:auto}
+#mini{position:absolute;left:12px;top:12px;width:118px;height:118px;border-radius:50%;border:4px solid var(--m);background:#cfc4a8;pointer-events:auto;padding:0;overflow:hidden}
+#mini canvas{width:100%;height:100%}
+#tr{position:absolute;right:12px;top:12px;text-align:right;color:var(--m);text-shadow:0 2px 3px #000a}
+#money{font:26px/1 "Bowlby One",Impact,sans-serif}#stars{display:flex;gap:3px;justify-content:flex-end;margin-top:8px;height:22px}
+#stars svg{width:22px;height:22px;fill:#0006}#stars svg.on{fill:#ffd23c}#stars.lose svg.on{animation:bl .6s infinite alternate}@keyframes bl{to{opacity:.3}}
+#life{width:110px;height:8px;background:#0007;margin:8px 0 0 auto;border-radius:4px;overflow:hidden}#life i{display:block;height:100%;background:#7fd07f}
+#cnt{font-weight:700;font-size:15px;margin-top:6px}
+#via{position:absolute;left:12px;top:142px;background:var(--m);border:2px solid var(--ink);outline:3px solid var(--m);padding:3px 10px;font-weight:700;font-size:16px;max-width:calc(100vw - 150px);box-shadow:0 3px 8px #0005}
+#obj{position:absolute;left:50%;transform:translateX(-50%);top:232px;width:min(92vw,440px);text-align:center;color:#fff;font-weight:700;font-size:17px;text-shadow:0 1px 3px #000,0 0 8px #000a}
+#obj b{color:#ffd23c}
+#toast{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:min(88vw,520px);text-align:center;color:var(--m);font:clamp(24px,7vw,40px)/1.05 "Bowlby One",Impact,sans-serif;text-shadow:0 3px 0 #0d2b22,0 0 14px #000a;opacity:0;transition:opacity .3s}
+#toast span{display:block;font:700 17px/1.3 "Barlow Semi Condensed",sans-serif;margin-top:8px;text-shadow:0 1px 4px #000}
+#spd{position:absolute;left:22px;bottom:166px;color:var(--m);font:24px/1 "Bowlby One",Impact,sans-serif;text-shadow:0 2px 4px #000a}
+#stick{position:absolute;left:18px;bottom:26px;width:126px;height:126px;border-radius:50%;background:#14231d55;border:3px solid #f6f1e499}
+#stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--m)}
+.pad button{position:absolute;border-radius:50%;background:#17483ad9;color:var(--m);font-weight:700;font-size:13px;padding:0;width:66px;height:66px;border:3px solid #f6f1e4b0;touch-action:none}
+.pad button.dn{background:var(--t)}
+#bA{right:18px;bottom:30px;width:88px!important;height:88px!important;font-size:17px!important}#bB{right:112px;bottom:20px}#bC{right:96px;bottom:98px}#bE{right:18px;bottom:130px}#bD{right:18px;bottom:206px;background:#a8391fe0!important}
+#mira{position:absolute;left:50%;top:44%;width:26px;height:26px;margin:-13px;border:2px solid #f6f1e4cc;border-radius:50%;box-shadow:0 0 3px #000}#mira::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--t)}
+#riv{position:absolute;width:74px;height:9px;margin:-6px 0 0 -37px;background:#0009;border:2px solid var(--m);border-radius:5px;overflow:hidden}#riv i{display:block;height:100%;background:#e0452c}
+#menu{position:absolute;right:12px;top:118px;display:grid;gap:8px}#menu button{background:#17483ad9;color:var(--m);font-weight:700;font-size:14px;min-height:44px;padding:0 12px;border-radius:6px}
+.bolla{position:absolute;transform:translate(-50%,-100%);max-width:220px;background:#fffdf6;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:5px 11px;font-weight:700;font-size:16px;line-height:1.2;text-align:center;pointer-events:none}.bolla::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+#bNeg{position:absolute;left:50%;transform:translateX(-50%);bottom:290px;max-width:88vw;min-height:48px;padding:0 18px;border-radius:6px;background:var(--t);color:#fff;font-weight:700;box-shadow:0 4px 12px #0006}
+@media(max-height:480px){#bNeg{bottom:20px}}
+@media(hover:hover) and (pointer:fine){#stick,.pad{display:none}}
+@media(max-height:480px){#bD{right:186px;bottom:20px}#obj{top:12px;width:44vw}#via{top:136px}#menu{right:150px;top:12px;grid-auto-flow:column}}
+/* schermo pulito: pochi elementi, scuri e trasparenti */
+#hud{--g:#0b0f12a6;--b:#ffffff;font-weight:500}
+#mini{left:calc(12px + env(safe-area-inset-left,0px));top:calc(12px + env(safe-area-inset-top,0px));width:132px;height:88px;border:0;border-radius:7px;background:#0b0f12;opacity:.86;box-shadow:0 1px 6px #0006}#mini canvas{object-fit:cover}
+#via{top:calc(105px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));background:var(--g);color:#fff;border:0;outline:0;border-radius:4px;padding:2px 9px;font-weight:500;font-size:14px;box-shadow:none;max-width:200px}
+#tr{top:calc(12px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));color:#fff}#money{font:700 21px/1 "Barlow Semi Condensed",sans-serif}
+#stars{height:17px;gap:2px;margin-top:7px}#stars svg{width:17px;height:17px;fill:#fff3}#stars svg.on{fill:#fff}#life{width:92px;height:4px;margin-top:8px;background:#0006}#life i{background:#fff}#cnt{font-size:13px;font-weight:500;opacity:.75}
+#bMenu,#bArm{position:absolute;background:var(--g);color:#fff;border-radius:5px;min-height:44px;padding:0 13px;font-weight:700;font-size:13px}#bMenu{right:calc(14px + env(safe-area-inset-right,0px));top:calc(98px + env(safe-area-inset-top,0px))}#bArm{right:112px;bottom:178px}
+#menu{top:calc(148px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));gap:6px;z-index:3}#menu button{background:#0b0f12d9;color:#fff;border-radius:5px}
+#obj{top:calc(142px + env(safe-area-inset-top,0px));left:12px;transform:none;text-align:left;width:min(58vw,360px);font-size:15px;font-weight:500}#obj b{color:#fff;font-weight:700}
+#spd{color:#fff;font:700 20px/1 "Barlow Semi Condensed",sans-serif;bottom:172px}
+#stick{background:#0b0f1233;border:1.5px solid #ffffff55}#stick i{background:#ffffffb0;width:48px;height:48px;margin:-24px}
+.pad button{background:var(--g);border:1.5px solid #ffffff4d;color:#fff}.pad button.dn{background:#fffc;color:#111}#bD{background:var(--g)!important}#bD.dn{background:#fffc!important}
+#bNeg{background:#0b0f12d9;border:1.5px solid #fff8;border-radius:5px}#mira{width:7px;height:7px;margin:-3.500px;border:0;background:#fff;box-shadow:0 0 4px #000}#mira::after{display:none}
+#riv{border:0;height:5px;background:#0009}#riv i{background:#fff}
+.bolla{background:none;border:0;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000;font-weight:500}.bolla::after{display:none}
+#toast{font-size:clamp(20px,5.4vw,32px);text-shadow:0 2px 8px #000b;color:#fff}#toast span{font-weight:500;font-size:15px}
+@media(max-height:480px){#bArm{right:264px;bottom:20px}#obj{top:142px;width:34vw}#menu{top:12px;right:120px;grid-auto-flow:column}#bMenu{top:92px}#via{top:105px}}
+/* telefono in orizzontale: ogni cosa al suo posto, niente sovrapposto */
+@media(max-height:480px) and (pointer:coarse){#mini{width:112px;height:74px;top:8px;left:calc(10px + env(safe-area-inset-left,0px))}#via{top:86px;font-size:13px;left:calc(10px + env(safe-area-inset-left,0px))}#obj{top:10px;left:50%;transform:translateX(-50%);text-align:center;width:min(40vw,320px);font-size:14px}
+#tr{top:8px}#money{font-size:18px}#stars{margin-top:4px}#stars svg{width:14px;height:14px}#life{margin-top:5px;margin-left:auto}#cnt{display:none}
+#bMenu{top:8px;right:calc(120px + env(safe-area-inset-right,0px));min-height:36px;padding:0 11px}#menu{top:50px;right:calc(120px + env(safe-area-inset-right,0px));grid-auto-flow:row}#menu button{min-height:40px}
+#stick{width:112px;height:112px;left:calc(16px + env(safe-area-inset-left,0px));bottom:16px}
+#spd{left:50%;transform:translateX(-50%);bottom:14px;font-size:22px}
+.pad button{width:58px;height:58px;font-size:12px}#bA{width:80px!important;height:80px!important;right:14px;bottom:14px}#bB{right:102px;bottom:12px}#bC{right:90px;bottom:78px}#bE{right:20px;bottom:104px}#bD{right:168px;bottom:12px}
+#bArm{right:158px;bottom:80px;min-height:38px;padding:0 10px;font-size:12px}#bNeg{bottom:52px;min-height:40px}#toast{top:40%}}
+@media(hover:hover) and (pointer:fine){#mini{width:190px;height:122px;top:auto;bottom:16px}#via{top:auto;bottom:146px}#spd{left:218px;bottom:18px}#obj{top:16px}#bArm{right:14px;bottom:16px}}
+</style>
+<div id="hud" hidden>
+<button id="mini" aria-label="Apri la mappa"><canvas width="236" height="236"></canvas></button>
+<div id="tr"><div id="money">€ 0</div><div id="stars" aria-label="Livello di ricercato"></div><div id="life"><i></i></div><div id="cnt"></div></div>
+<div id="via">Pistoia</div><div id="obj"></div><div id="toast" role="status"></div><div id="mira" hidden></div><div id="riv" hidden><i></i></div><div id="spd"></div>
+<button id="bMenu" aria-label="Menu">Menu</button><div id="menu" hidden><button id="bMap">Mappa</button><button id="bGra">Grafica: alta</button><button id="bSnd">Audio: sì</button></div>
+<div id="stick"><i></i></div>
+<button id="bNeg" hidden></button>
+<button id="bArm">Confetti</button><div class="pad"><button id="bA">Corri</button><button id="bB">Lancia</button><button id="bC">Salta</button><button id="bD">Pugno</button><button id="bE">Entra</button></div>
+</div>
+
+<style>
+#map{position:fixed;inset:0;z-index:10;background:#e6dcc2;display:flex;flex-direction:column}
+#map header{display:flex;gap:8px;padding:10px 12px;background:var(--v)}#map header input{flex:1;min-height:44px;font-size:16px;padding:0 12px;border:0;border-radius:6px;background:var(--m)}
+#map header button,#go button{min-height:44px;padding:0 14px;font-weight:700;background:var(--m);border-radius:6px}
+#mc{flex:1;position:relative;min-height:0}#mc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#res{position:absolute;left:12px;right:12px;top:0;max-height:55%;overflow:auto;background:var(--m);box-shadow:0 8px 20px #0004;touch-action:pan-y;z-index:2}
+#res button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;align-items:center;padding:0 14px;text-align:left;background:none;border-bottom:1px solid #0002;font-size:16px}#res span{color:#4c6a5e;font-size:14px}
+#go{padding:10px 12px;background:var(--v);color:var(--m);display:flex;gap:8px;align-items:center}#go b{flex:1}#go button{color:var(--ink)}#go .k{background:var(--t);color:#fff}
+#map small{position:absolute;right:6px;bottom:4px;font-size:13px;background:#f6f1e4cc;padding:0 5px}
+</style>
+<section id="map" hidden><header><input id="q" placeholder="Cerca una via…" autocomplete="off" aria-label="Cerca una via"><button id="mX">Chiudi</button></header>
+<div id="mc"><canvas></canvas><div id="res" hidden></div><small>© OpenStreetMap contributors · Regione Toscana CC BY</small></div>
+<div id="go"><b id="gn">Tocca un punto o cerca una via</b><button id="gT" hidden>Taxi € 20</button><button id="gG" class="k" hidden>Segui</button></div></section>
+
+<script src="intro.js"></script>
+<script src="three.min.js"></script>
+<script src="materia.js"></script><script src="citta.js"></script>
+<script src="gente.js"></script>
+<script src="auto.js"></script>
+<script src="gioco.js"></script>
+<script>if('serviceWorker'in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body></html>
